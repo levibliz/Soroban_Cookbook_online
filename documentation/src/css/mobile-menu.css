@@ -1,0 +1,108 @@
+/**
+ * Mobile Menu Polish — Issue #40
+ * Improves transitions, backdrop, touch targets, and reduced-motion behavior
+ * for the Docusaurus/Infima mobile navbar sidebar.
+ */
+
+/* ── Sidebar panel: smoother slide-in ───────────────────────────────────────── */
+
+.navbar-sidebar {
+  transition-property: opacity, visibility, transform;
+  transition-duration: var(--sb-motion-duration-slow);
+  transition-timing-function: var(--sb-motion-ease-out);
+  /* Ensure it sits above the backdrop */
+  z-index: var(--z-modal);
+}
+
+.navbar-sidebar--show .navbar-sidebar {
+  transition-timing-function: var(--sb-motion-ease-out);
+}
+
+/* ── Backdrop: blur + smoother fade ─────────────────────────────────────────── */
+
+.navbar-sidebar__backdrop {
+  transition-property: opacity, visibility;
+  transition-duration: var(--sb-motion-duration-slow);
+  transition-timing-function: var(--sb-motion-ease-out);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  /* Slightly lighter so blur effect is visible */
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* ── Hamburger toggle: 44×44 px touch target ────────────────────────────────── */
+
+.navbar__toggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--sb-motion-duration-fast) var(--sb-motion-ease-standard);
+}
+
+.navbar__toggle:hover {
+  background-color: var(--ifm-menu-color-background-hover);
+}
+
+/* ── Close button: 44×44 px touch target ────────────────────────────────────── */
+
+.navbar-sidebar__close {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--sb-motion-duration-fast) var(--sb-motion-ease-standard);
+}
+
+.navbar-sidebar__close:hover {
+  background-color: var(--ifm-menu-color-background-hover);
+}
+
+/* ── Back button: 44px min-height touch target ──────────────────────────────── */
+
+.navbar-sidebar__back {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  transition: background-color var(--sb-motion-duration-fast) var(--sb-motion-ease-standard);
+}
+
+/* ── Menu items: 44px min-height touch targets ──────────────────────────────── */
+
+.navbar-sidebar .menu__link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  transition: background-color var(--sb-motion-duration-fast) var(--sb-motion-ease-standard),
+    color var(--sb-motion-duration-fast) var(--sb-motion-ease-standard);
+}
+
+/* ── Secondary menu slide: smoother transition ──────────────────────────────── */
+
+.navbar-sidebar__items {
+  transition: transform var(--sb-motion-duration-slow) var(--sb-motion-ease-out);
+}
+
+/* ── Reduced motion: disable all animations ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-sidebar,
+  .navbar-sidebar__backdrop,
+  .navbar-sidebar__items,
+  .navbar__toggle,
+  .navbar-sidebar__close,
+  .navbar-sidebar__back,
+  .navbar-sidebar .menu__link {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Ensure backdrop-filter is removed for reduced-motion (can cause visual noise) */
+  .navbar-sidebar__backdrop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
