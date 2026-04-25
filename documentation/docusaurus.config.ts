@@ -147,7 +147,7 @@ const config: Config = {
         blog: false,
         theme: {
           customCss: ['./src/css/fonts.css', './src/css/custom.css', './src/css/breakpoints.css', './src/css/design-tokens.css','./src/css/design-tokens.css',
-            './src/css/search-experience.css',]
+            './src/css/search-experience.css', './src/css/mobile-menu.css',]
         },
       } satisfies Preset.Options,
     ],
